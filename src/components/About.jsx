@@ -2,93 +2,84 @@ import { motion } from "framer-motion";
 
 export default function About() {
   return (
-    <section id="about" className="py-14 sm:py-20 px-5 sm:px-8 bg-[#0F172A]">
-      <div className="max-w-5xl mx-auto">
-
-        {/* Section Heading */}
+    <section id="about" className="section-pad border-t border-[var(--line)]">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-            About Me
+          <p className="text-xs tracking-[0.2em] uppercase text-[var(--muted)] mb-3">
+            About
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight">
+            Engineer by training.
+            <br />
+            Builder by habit.
           </h2>
-          <div className="w-16 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
         </motion.div>
 
-        {/* About Content */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
           viewport={{ once: true }}
-          className="text-gray-400 text-base sm:text-lg leading-relaxed text-center px-2 sm:px-0 space-y-6"
+          className="space-y-5 text-[var(--muted)] text-base sm:text-lg leading-relaxed"
         >
           <p>
-            I am an Electronics and Communication Engineering (ECE) graduate 
-            currently working as a <span className="text-white font-medium">
-            Software Developer Intern at Progmaster</span>. I contribute to building 
-            scalable and user-centric web applications by implementing frontend 
-            features and backend functionalities.
+            I’m an ECE graduate based in Hyderabad, currently a{" "}
+            <span className="text-[var(--ink)] font-medium">
+              Backend Developer Intern at V7 AI Solutions
+            </span>{" "}
+            in Bengaluru. Before that, I spent a focused stretch as a Software
+            Developer Intern at Progmaster, shipping full-stack features end to
+            end.
           </p>
-
           <p>
-            Through my internship experience, I have strengthened my skills in 
-            full stack development, clean coding practices, version control, 
-            debugging, and performance optimization within a structured 
-            development environment.
+            I care about clear APIs, readable React, and code that another
+            engineer can pick up without guessing. Most days I’m somewhere
+            between NestJS, TypeScript, PostgreSQL, and making the frontend feel
+            effortless.
           </p>
-
           <p>
-            I am passionate about modern web technologies and continuously refine 
-            my skills to build efficient, maintainable, and production-ready 
-            applications that deliver meaningful user experiences.
+            Looking for a full-time role where I can own problems, learn from
+            strong teammates, and ship work that matters.
           </p>
         </motion.div>
+      </div>
 
-        {/* Education & Location */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mt-14 sm:mt-16 text-gray-300">
-
-          {/* Education */}
-          <div>
-            <h3 className="text-white text-xl font-semibold mb-4">
-              Education
-            </h3>
-
-            <div className="space-y-6 text-gray-400">
-              <div>
-                <p className="font-medium text-white">B.Tech – ECE</p>
-                <p>Mahatma Gandhi University</p>
-                <p>CGPA: 7.0</p>
-                <p>2021 – 2025</p>
-              </div>
-
-              <div>
-                <p className="font-medium text-white">Intermediate</p>
-                <p>Prathibha Junior College</p>
-                <p>CGPA: 6.5</p>
-                <p>2019 – 2021</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Divider (Desktop Only) */}
-          <div className="hidden md:block border-l border-white/10"></div>
-
-          {/* Location */}
-          <div>
-            <h3 className="text-white text-xl font-semibold mb-4">
-              Location
-            </h3>
-            <p className="text-gray-400 text-lg">Hyderabad, India</p>
-            <p className="text-gray-500 mt-2">
-              Actively Seeking Full-Time Opportunities
-            </p>
-          </div>
-
+      <div className="max-w-6xl mx-auto mt-16 sm:mt-20 grid sm:grid-cols-3 gap-8 sm:gap-6 border-t border-[var(--line)] pt-10">
+        <div>
+          <p className="text-xs tracking-[0.18em] uppercase text-[var(--muted)] mb-3">
+            Education
+          </p>
+          <p className="font-display text-lg font-medium text-[var(--ink)]">
+            B.Tech — ECE
+          </p>
+          <p className="text-[var(--muted)] mt-1">Mahatma Gandhi University</p>
+          <p className="text-sm text-[var(--muted)] mt-1">CGPA 7.0 · 2021–2025</p>
+        </div>
+        <div>
+          <p className="text-xs tracking-[0.18em] uppercase text-[var(--muted)] mb-3">
+            Earlier
+          </p>
+          <p className="font-display text-lg font-medium text-[var(--ink)]">
+            Intermediate
+          </p>
+          <p className="text-[var(--muted)] mt-1">Prathibha Junior College</p>
+          <p className="text-sm text-[var(--muted)] mt-1">CGPA 6.5 · 2019–2021</p>
+        </div>
+        <div>
+          <p className="text-xs tracking-[0.18em] uppercase text-[var(--muted)] mb-3">
+            Based in
+          </p>
+          <p className="font-display text-lg font-medium text-[var(--ink)]">
+            Hyderabad, India
+          </p>
+          <p className="text-[var(--muted)] mt-1">
+            Open to relocate · Actively seeking full-time
+          </p>
         </div>
       </div>
     </section>

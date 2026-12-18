@@ -1,11 +1,103 @@
 @import "tailwindcss";
 
-
-html,
-body {
-  background-color: #0b1220;
+:root {
+  --bg: #f7f8fa;
+  --bg-deep: #eef1f4;
+  --ink: #111318;
+  --muted: #5c6570;
+  --line: #d7dce2;
+  --surface: #ffffff;
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-soft: #ccfbf1;
+  --on-accent: #ffffff;
+  --success: #047857;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  background: #f7f8fa;
+  color: #111318;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.section-pad {
+  padding: 5.5rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .section-pad {
+    padding: 7rem 2rem;
+  }
+}
+
+.text-ink {
+  color: #111318 !important;
+}
+.text-muted {
+  color: #5c6570 !important;
+}
+.text-accent {
+  color: #0f766e !important;
+}
+.bg-page {
+  background: #f7f8fa !important;
+}
+.bg-deep {
+  background: #eef1f4 !important;
+}
+.bg-surface {
+  background: #ffffff !important;
+}
+.bg-accent {
+  background: #0f766e !important;
+  color: #ffffff !important;
+}
+.bg-accent:hover {
+  background: #0d9488 !important;
+}
+.border-line {
+  border-color: #d7dce2 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

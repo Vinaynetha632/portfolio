@@ -1,107 +1,132 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 export default function Hero() {
+  const ref = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), {
+    stiffness: 160,
+    damping: 18,
+  });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 160,
+    damping: 18,
+  });
+
+  const onMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const onLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center py-16 px-5 sm:px-8"
+      className="relative min-h-screen overflow-hidden"
+      style={{ background: "#f7f8fa" }}
     >
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-        {/* LEFT CONTENT */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-        >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-blue-600/10 border border-blue-600/20 mb-6"
-          >
-            <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-            <span className="text-xs tracking-wider text-blue-400 font-medium">
-              AVAILABLE FOR NEW PROJECTS
-            </span>
-          </motion.div>
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 0% 0%, rgba(15,118,110,0.10) 0%, transparent 45%)",
+        }}
+      />
 
-          {/* Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight text-gray-200"
-          >
-            Passionate <span className="text-blue-500">Full Stack</span>{" "}
-            Developer
-          </motion.h1>
-
-          {/* Description */}
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 min-h-screen grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-8 items-start lg:items-center pt-28 pb-14 lg:pt-24 lg:pb-16">
+        <div>
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="text-gray-400 mt-6 max-w-xl leading-relaxed text-lg"
+            transition={{ duration: 0.5 }}
+            className="text-sm tracking-[0.16em] uppercase mb-5 font-medium"
+            style={{ color: "#0f766e" }}
           >
-            I build scalable, user-centric applications using modern web
-            technologies. Specialized in React, Node.js, and Cloud Architecture.
+            Backend Intern · V7 AI Solutions · Bengaluru
           </motion.p>
 
-          {/* Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8"
-
+            transition={{ duration: 0.55, delay: 0.05 }}
+            className="font-display text-[clamp(2.75rem,8vw,5.75rem)] leading-[0.92] font-semibold tracking-tight"
+            style={{ color: "#111318" }}
           >
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium transition shadow-lg shadow-blue-600/40 cursor-pointer"
-            >
-              View My Projects →
-            </motion.a>
+            Vinay
+            <br />
+            Tiramdasu
+          </motion.h1>
 
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-[#1E293B] hover:bg-[#273449] text-gray-300 px-6 py-3 rounded-xl font-medium transition cursor-pointer"
-            >
-              Get In Touch
-            </motion.a>
-          </motion.div>
-        </motion.div>{" "}
-        {/* ✅ CLOSED LEFT DIV PROPERLY */}
-        {/* RIGHT IMAGE */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="flex justify-center"
-        >
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="mt-6 max-w-md text-base sm:text-lg leading-relaxed"
+            style={{ color: "#5c6570" }}
+          >
+            Full stack developer who ships clean APIs, solid React UIs, and
+            products that hold up under real use.
+          </motion.p>
+
           <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[420px] md:h-[420px]
- bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-[2px]"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
+            className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <div className="w-full h-full rounded-3xl overflow-hidden bg-[#0F172A]">
-              <img
-                src="/profile.png"
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <a
+              href="#projects"
+              className="inline-flex items-center px-6 py-3.5 text-sm font-medium transition-opacity hover:opacity-90"
+              style={{ background: "#0f766e", color: "#ffffff" }}
+            >
+              See selected work
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center px-2 py-3.5 text-sm font-medium border-b transition-colors"
+              style={{ color: "#111318", borderColor: "#111318" }}
+            >
+              Get in touch
+            </a>
           </motion.div>
-        </motion.div>
+        </div>
+
+        <div className="[perspective:1200px]">
+          <motion.div
+            ref={ref}
+            onMouseMove={onMove}
+            onMouseLeave={onLeave}
+            initial={{ opacity: 0, z: -40, rotateY: -12 }}
+            animate={{ opacity: 1, z: 0, rotateY: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              rotateX,
+              rotateY,
+              transformStyle: "preserve-3d",
+              border: "1px solid #d7dce2",
+              background: "#eef1f4",
+            }}
+            className="relative w-full aspect-[4/5] sm:aspect-[5/6] lg:aspect-auto lg:h-[min(78vh,640px)] overflow-hidden will-change-transform shadow-[0_30px_60px_-28px_rgba(17,19,24,0.35)]"
+          >
+            <motion.img
+              src="/profile.png"
+              alt="Vinay Tiramdasu"
+              className="w-full h-full object-cover object-[center_18%]"
+              style={{ transform: "translateZ(28px)" }}
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

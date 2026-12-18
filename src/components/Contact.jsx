@@ -1,150 +1,157 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const form = useRef();
+  const [status, setStatus] = useState("idle");
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setStatus("sending");
 
     emailjs
       .sendForm(
-        "service_sj8ufni", // 🔹 Replace
-        "template_z9w1zh4", // 🔹 Replace
+        "service_sj8ufni",
+        "template_z9w1zh4",
         form.current,
         "hCz-5eUqr4eRZq1Gs",
       )
       .then(
         () => {
-          alert("Message sent successfully!");
+          setStatus("sent");
           form.current.reset();
         },
-        (error) => {
-          alert("Failed to send message. Try again.");
-          console.log(error.text);
+        () => {
+          setStatus("error");
         },
       );
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 px-5 sm:px-8 bg-[#0F172A]">
-      <div
-        className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16
- items-center"
-      >
-        {/* LEFT SIDE */}
+    <section
+      id="contact"
+      className="section-pad bg-[var(--bg-deep)] border-t border-[var(--line)]"
+    >
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55 }}
           viewport={{ once: true }}
         >
-          <h2
-            className="text-2xl sm:text-3xl md:text-4xl font-bold
- font-bold text-white leading-snug"
-          >
-            Let's build something{" "}
-            <span className="text-blue-500">extraordinary</span> together.
+          <p className="text-xs tracking-[0.2em] uppercase text-[var(--muted)] mb-3">
+            Contact
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight">
+            Let’s talk about the next role.
           </h2>
-
-          <p
-            className="text-gray-400 mt-6 max-w-md text-base sm:text-lg
-"
-          >
-            Currently looking for opportunities to join a forward-thinking
-            development team. Reach out via the form or social media.
+          <p className="mt-5 text-[var(--muted)] text-base sm:text-lg leading-relaxed max-w-md">
+            Open to full-time opportunities on product and engineering teams.
+            Say hello — I read every message.
           </p>
 
-          <div className="mt-8 space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="bg-blue-600 p-3 rounded-xl">
-                <Mail className="text-white" size={18} />
-              </div>
-              <div>
-                <p className="text-white font-medium">Email</p>
-                <p className="text-gray-400 text-sm">
-                  tiramdasuvinay123@gmail.com
-                </p>
-              </div>
+          <div className="mt-10 space-y-5 text-sm sm:text-base">
+            <div>
+              <p className="text-xs tracking-[0.16em] uppercase text-[var(--muted)] mb-1">
+                Email
+              </p>
+              <a
+                href="mailto:tiramdasuvinay123@gmail.com"
+                className="text-[var(--ink)] border-b border-[var(--line)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                tiramdasuvinay123@gmail.com
+              </a>
             </div>
-
-            <div className="flex items-center gap-4">
-              <div className="bg-blue-600 p-3 rounded-xl">
-                <MapPin className="text-white" size={18} />
-              </div>
-              <div>
-                <p className="text-white font-medium">Location</p>
-                <p className="text-gray-400 text-sm">Hyderabad, India</p>
-              </div>
+            <div>
+              <p className="text-xs tracking-[0.16em] uppercase text-[var(--muted)] mb-1">
+                Location
+              </p>
+              <p className="text-[var(--ink)]">Hyderabad, India</p>
             </div>
           </div>
         </motion.div>
 
-        {/* RIGHT SIDE FORM */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
+        <motion.form
+          ref={form}
+          onSubmit={sendEmail}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
           viewport={{ once: true }}
-          className="bg-[#111C2E] p-6 sm:p-8 rounded-3xl border border-blue-900/30 shadow-xl"
+          className="space-y-5"
         >
-          <form ref={form} onSubmit={sendEmail} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="text-gray-300 text-sm">Your Name</label>
-                <input
-                  type="text"
-                  name="user_name"
-                  required
-                  className="w-full mt-2 p-3 bg-[#1E293B] rounded-xl text-sm sm:text-base text-white outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="John Doe"
-                />
-              </div>
-
-              <div>
-                <label className="text-gray-300 text-sm">Email Address</label>
-                <input
-                  type="email"
-                  name="user_email"
-                  required
-                  className="w-full mt-2 p-3 bg-[#1E293B] rounded-xl text-white outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="john@example.com"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-gray-300 text-sm">Message Subject</label>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <label className="block">
+              <span className="text-xs tracking-[0.14em] uppercase text-[var(--muted)]">
+                Name
+              </span>
               <input
                 type="text"
-                name="subject"
+                name="user_name"
                 required
-                className="w-full mt-2 p-3 bg-[#1E293B] rounded-xl text-white outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Project Opportunity"
+                className="mt-2 w-full bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-[var(--ink)] outline-none focus:border-[var(--ink)] transition-colors"
+                placeholder="Your name"
               />
-            </div>
-
-            <div>
-              <label className="text-gray-300 text-sm">Your Message</label>
-              <textarea
-                name="message"
-                rows="5"
+            </label>
+            <label className="block">
+              <span className="text-xs tracking-[0.14em] uppercase text-[var(--muted)]">
+                Email
+              </span>
+              <input
+                type="email"
+                name="user_email"
                 required
-                className="w-full mt-2 p-3 bg-[#1E293B] rounded-xl text-white outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="How can I help you?"
-              ></textarea>
-            </div>
+                className="mt-2 w-full bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-[var(--ink)] outline-none focus:border-[var(--ink)] transition-colors"
+                placeholder="you@company.com"
+              />
+            </label>
+          </div>
 
+          <label className="block">
+            <span className="text-xs tracking-[0.14em] uppercase text-[var(--muted)]">
+              Subject
+            </span>
+            <input
+              type="text"
+              name="subject"
+              required
+              className="mt-2 w-full bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-[var(--ink)] outline-none focus:border-[var(--ink)] transition-colors"
+              placeholder="Role / opportunity"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-xs tracking-[0.14em] uppercase text-[var(--muted)]">
+              Message
+            </span>
+            <textarea
+              name="message"
+              rows="5"
+              required
+              className="mt-2 w-full bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-[var(--ink)] outline-none focus:border-[var(--ink)] transition-colors resize-y min-h-[140px]"
+              placeholder="A short note is enough."
+            />
+          </label>
+
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-medium transition shadow-lg shadow-blue-600/40 cursor-pointer"
+              disabled={status === "sending"}
+              className="bg-accent disabled:opacity-60 text-white px-7 py-3.5 text-sm font-medium transition-colors"
             >
-              Send Message
+              {status === "sending" ? "Sending…" : "Send message"}
             </button>
-          </form>
-        </motion.div>
+            {status === "sent" && (
+              <p className="text-sm text-[var(--success)]">Sent — thank you.</p>
+            )}
+            {status === "error" && (
+              <p className="text-sm text-red-600">
+                Something went wrong. Try again or email me directly.
+              </p>
+            )}
+          </div>
+        </motion.form>
       </div>
     </section>
   );
